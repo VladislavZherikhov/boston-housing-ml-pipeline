@@ -1,0 +1,8 @@
+services:
+  results:
+    build: ./scripts
+    init: true
+    ports:
+      - "127.0.0.1:5002:5002"
+    volumes:
+      - ./experiments:/app/experiments:ro

@@ -1,0 +1,26 @@
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/
+.idea/
+tmp/
+
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+saved_models/
+saved models/
+*.joblib
+catboost_info/
+
+/mlflow.db
+/mlartifacts/
+/mlruns/
+*.db-shm
+*.db-wal
+*.db-journal

@@ -1,0 +1,394 @@
+general:
+  experiment_name: boston housing
+  run_name: lightgbm no scaling
+  field: classic_ml
+  seed: 67
+  n_jobs: -1
+fixed_params:
+  random_state: 67
+  n_jobs: -1
+mlflow:
+  enabled: true
+  tracking_uri: http://127.0.0.1:5001
+  experiment_name: boston housing
+  run_name: lightgbm no scaling
+data:
+  path: data/BostonHousing.csv
+  target_column: medv
+  binary_features:
+  - chas
+  ordinal_features:
+  - rad
+  test_size: 0.15
+scale: false
+encode: true
+scaling:
+  standard_scaler: true
+  min_max_scaler: false
+  robust_scaler: false
+encoding:
+  one_hot_encoding: true
+  ordinal_encoding: false
+  label_encoding: false
+  target_encoding: false
+validation:
+  class_path: sklearn.model_selection.KFold
+  scoring: neg_mean_squared_error
+  group_column: null
+  params:
+    n_splits: 5
+    shuffle: true
+    random_state: 67
+pca:
+  enabled: true
+  params:
+    n_components:
+      type: float
+      low: 0.8
+      high: 0.99
+    whiten:
+      type: categorical
+      choices:
+      - true
+      - false
+optuna:
+  direction: maximize
+  n_trials: 100
+  show_progress_bar: true
+shap:
+  enabled: true
+  max_display: 21
+learning_curve:
+  enabled: true
+  train_sizes:
+  - 0.2
+  - 0.4
+  - 0.6
+  - 0.8
+  - 1.0
+  shuffle: true
+  random_state: 67
+model: lightgbm
+models:
+  linear_regression:
+    class_path: sklearn.linear_model.LinearRegression
+    params:
+      fit_intercept:
+        type: categorical
+        choices:
+        - true
+        - false
+      positive:
+        type: categorical
+        choices:
+        - true
+        - false
+  knn:
+    class_path: sklearn.neighbors.KNeighborsRegressor
+    params:
+      n_neighbors:
+        type: int
+        low: 1
+        high: 20
+      weights:
+        type: categorical
+        choices:
+        - uniform
+        - distance
+      p:
+        type: int
+        low: 1
+        high: 5
+  lasso:
+    class_path: sklearn.linear_model.Lasso
+    params:
+      alpha:
+        type: float
+        low: 0.0001
+        high: 100
+        log: true
+      fit_intercept:
+        type: categorical
+        choices:
+        - true
+        - false
+      max_iter:
+        type: int
+        low: 1000
+        high: 5000
+      tol:
+        type: float
+        low: 1.0e-05
+        high: 0.01
+        log: true
+      positive:
+        type: categorical
+        choices:
+        - true
+        - false
+      selection:
+        type: categorical
+        choices:
+        - cyclic
+        - random
+  ridge:
+    class_path: sklearn.linear_model.Ridge
+    params:
+      alpha:
+        type: float
+        low: 0.0001
+        high: 10000.0
+        log: true
+      fit_intercept:
+        type: categorical
+        choices:
+        - true
+        - false
+      positive:
+        type: categorical
+        choices:
+        - true
+        - false
+  elastic_net:
+    class_path: sklearn.linear_model.ElasticNet
+    fixed_params:
+      max_iter: 50000
+    params:
+      alpha:
+        type: float
+        low: 0.0001
+        high: 100
+        log: true
+      l1_ratio:
+        type: float
+        low: 0.05
+        high: 0.95
+      fit_intercept:
+        type: categorical
+        choices:
+        - true
+        - false
+      positive:
+        type: categorical
+        choices:
+        - true
+        - false
+      selection:
+        type: categorical
+        choices:
+        - cyclic
+        - random
+  random_forest:
+    class_path: sklearn.ensemble.RandomForestRegressor
+    params:
+      n_estimators:
+        type: int
+        low: 1
+        high: 500
+      max_depth:
+        type: categorical
+        choices:
+        - null
+        - 10
+        - 20
+        - 30
+      min_samples_split:
+        type: int
+        low: 2
+        high: 10
+      min_samples_leaf:
+        type: int
+        low: 1
+        high: 10
+      max_features:
+        type: categorical
+        choices:
+        - 1.0
+        - sqrt
+        - log2
+      min_impurity_decrease:
+        type: float
+        low: 0.0
+        high: 0.1
+  xgboost:
+    class_path: xgboost.XGBRegressor
+    params:
+      n_estimators:
+        type: int
+        low: 50
+        high: 1000
+      learning_rate:
+        type: float
+        low: 0.01
+        high: 0.3
+        log: true
+      max_depth:
+        type: int
+        low: 2
+        high: 10
+      grow_policy:
+        type: categorical
+        choices:
+        - depthwise
+        - lossguide
+      max_leaves:
+        type: int
+        low: 2
+        high: 100
+      max_bin:
+        type: int
+        low: 32
+        high: 512
+      min_child_weight:
+        type: int
+        low: 1
+        high: 10
+      gamma:
+        type: float
+        low: 0
+        high: 10
+      reg_alpha:
+        type: float
+        low: 1.0e-08
+        high: 10
+        log: true
+      reg_lambda:
+        type: float
+        low: 1.0e-08
+        high: 100
+        log: true
+      subsample:
+        type: float
+        low: 0.5
+        high: 1.0
+      colsample_bytree:
+        type: float
+        low: 0.5
+        high: 1.0
+  lightgbm:
+    class_path: lightgbm.LGBMRegressor
+    fixed_params:
+      objective: regression
+      verbosity: -1
+    params:
+      n_estimators:
+        type: int
+        low: 50
+        high: 1000
+      learning_rate:
+        type: float
+        low: 0.01
+        high: 0.3
+        log: true
+      num_leaves:
+        type: int
+        low: 4
+        high: 64
+      max_depth:
+        type: int
+        low: 3
+        high: 10
+      min_child_samples:
+        type: int
+        low: 2
+        high: 30
+      min_child_weight:
+        type: float
+        low: 0.001
+        high: 10
+        log: true
+      min_split_gain:
+        type: float
+        low: 0.0
+        high: 1.0
+      max_bin:
+        type: int
+        low: 32
+        high: 255
+      subsample:
+        type: float
+        low: 0.6
+        high: 1.0
+      subsample_freq:
+        type: int
+        low: 1
+        high: 7
+      colsample_bytree:
+        type: float
+        low: 0.5
+        high: 1.0
+      reg_alpha:
+        type: float
+        low: 1.0e-08
+        high: 10
+        log: true
+      reg_lambda:
+        type: float
+        low: 1.0e-08
+        high: 100
+        log: true
+  catboost:
+    class_path: catboost.CatBoostRegressor
+    fixed_params:
+      random_seed: 67
+      thread_count: -1
+      loss_function: RMSE
+      bootstrap_type: Bayesian
+      verbose: false
+      allow_writing_files: false
+    params:
+      iterations:
+        type: int
+        low: 50
+        high: 1000
+      learning_rate:
+        type: float
+        low: 0.01
+        high: 0.3
+        log: true
+      depth:
+        type: int
+        low: 3
+        high: 8
+      l2_leaf_reg:
+        type: float
+        low: 0.001
+        high: 100
+        log: true
+      random_strength:
+        type: float
+        low: 0.001
+        high: 10
+        log: true
+      bagging_temperature:
+        type: float
+        low: 0.0
+        high: 10.0
+      rsm:
+        type: float
+        low: 0.5
+        high: 1.0
+      border_count:
+        type: int
+        low: 32
+        high: 255
+      feature_border_type:
+        type: categorical
+        choices:
+        - GreedyLogSum
+        - Median
+        - Uniform
+      leaf_estimation_iterations:
+        type: int
+        low: 1
+        high: 5
+      score_function:
+        type: categorical
+        choices:
+        - Cosine
+        - L2
+      boosting_type:
+        type: categorical
+        choices:
+        - Plain
+        - Ordered
